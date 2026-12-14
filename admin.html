@@ -1,0 +1,9 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin | SRAR Al-Ulum</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="topbar"><div class="brand"><div class="brand-icon">SA</div><div><strong>SRAR AL-ULUM</strong><span>PANEL PENTADBIR</span></div></div><a class="admin-link" href="index.html">Laman utama</a></header>
+<main class="container admin-container"><section class="hero compact"><div><p class="eyebrow">PENGURUSAN PEMBAYARAN</p><h1>Panel <em>admin.</em></h1><p>Semak rekod dan kemas kini status pembayaran murid.</p></div></section>
+<section class="panel" id="loginPanel"><div class="section-head"><span>01</span><div><h2>Log masuk pentadbir</h2><p>Kata laluan ditetapkan dalam Google Apps Script.</p></div></div><form id="loginForm" class="login-form"><label>Kata laluan admin<input id="adminPassword" type="password" required autocomplete="current-password"></label><button class="primary" type="submit">Log masuk →</button></form><p id="loginMessage" class="form-message"></p></section>
+<section class="panel hidden" id="dashboard"><div class="dash-head"><div><p class="eyebrow">DASHBOARD</p><h2>Rekod pembayaran</h2></div><button class="secondary" id="logoutBtn">Log keluar</button></div>
+<div class="toolbar"><input id="search" placeholder="Cari nama murid / kelas..."><select id="statusFilter"><option value="">Semua status</option><option>Menunggu</option><option>Diluluskan</option><option>Ditolak</option></select><button class="secondary" id="refreshBtn">Muat semula</button><button class="secondary" id="csvBtn">Eksport CSV</button></div>
+<div id="records" class="records"><p class="muted">Memuatkan rekod...</p></div></section>
+<footer>© <span id="year"></span> SRAR Al-Ulum · Panel pentadbir</footer></main>
+<script src="config.js"></script><script src="admin.js"></script></body></html>
