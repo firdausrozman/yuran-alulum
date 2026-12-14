@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123c35"><title>Portal Yuran | SRAR Al-Ulum</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand">
+<img id="schoolLogo" src="assets/logo-sekolah.jpg" alt="Logo sekolah" onerror="this.style.display='none'">
+<div><strong>SRAR AL-ULUM</strong><span>PORTAL YURAN & PEMBAYARAN</span></div></div>
+<a class="admin-link" href="admin.html">Admin</a></header>
+<main class="container">
+<section class="hero"><div><p class="eyebrow">PORTAL RASMI PEMBAYARAN</p><h1>Urusan yuran,<br><em>lebih mudah.</em></h1>
+<p>Isi maklumat murid, semak jumlah bayaran dan hantar bukti pembayaran untuk pengesahan pihak sekolah.</p></div>
+<div class="hero-mark">SA</div></section>
+<div class="notice"><b>Makluman:</b> Sila pastikan maklumat murid dan jumlah bayaran betul sebelum menghantar.</div>
+<form id="paymentForm" class="panel">
+<div class="section-head"><span>01</span><div><h2>Maklumat murid</h2><p>Lengkapkan maklumat berikut.</p></div></div>
+<div class="grid two">
+<label>Nama penuh murid<input id="studentName" required maxlength="100" placeholder="Nama seperti dalam rekod sekolah"></label>
+<label>Kategori murid<select id="studentCategory"><option value="Sedia ada">Murid sedia ada</option><option value="Baharu">Murid baharu</option></select></label>
+<label>Tahun / kelas<select id="className" required><option value="">Pilih kelas</option><option>1A</option><option>1B</option><option>2A</option><option>2B</option><option>3A</option><option>3B</option><option>4A</option><option>4B</option><option>5A</option><option>5B</option><option>6A</option><option>6B</option></select></label>
+<label>Nama penjaga<input id="guardianName" required maxlength="100" placeholder="Nama ibu / bapa / penjaga"></label>
+</div>
+<div class="section-head space-top"><span>02</span><div><h2>Pilihan bayaran</h2><p>Pilih item yang berkaitan. Jumlah dikira secara automatik.</p></div></div>
+<div class="choice-card">
+<div class="choice-title"><div><b>Yuran pengajian</b><small>Pilih satu pelan bayaran</small></div></div>
+<div class="radio-row"><label><input type="radio" name="plan" value="setahun" checked> Setahun <b>RM143.00</b></label><label><input type="radio" name="plan" value="enamBulan"> Enam bulan <b>RM78.00</b></label><label><input type="radio" name="plan" value="bulanan"> Bulanan <b>RM26.00</b></label></div>
+<p class="hint">Pelan bulanan merangkumi Januari RM13 dan November RM13. Sila rujuk pihak sekolah jika terdapat tunggakan atau pelarasan.</p>
+</div>
+<div class="grid two item-grid" id="items"></div>
+<div class="section-head space-top"><span>03</span><div><h2>Bukti pembayaran</h2><p>Muat naik resit atau tangkap layar transaksi.</p></div></div>
+<div class="grid two">
+<label>Nama pembayar<input id="payerName" required maxlength="100" placeholder="Nama pada transaksi"></label>
+<label>Tarikh pembayaran<input id="paymentDate" type="date" required></label>
+<label class="file-field">Gambar resit (maksimum 900KB selepas dimampatkan)<input id="receipt" type="file" accept="image/*" required><small id="fileInfo">Belum pilih fail</small></label>
+<div class="bank-box"><small>MAKLUMAT AKAUN SEKOLAH</small><b id="bankName">Bank Rakyat</b><strong id="accountNumber">558012345678</strong><span id="accountHolder">SRAR Al-Ulum</span><button type="button" class="copy-btn" id="copyAccount">Salin nombor akaun</button></div>
+</div>
+<div class="total-row"><div><small>JUMLAH PERLU DIBAYAR</small><strong id="total">RM0.00</strong></div><button class="primary" type="submit" id="submitBtn">Hantar untuk pengesahan <span>→</span></button></div>
+<p id="formMessage" class="form-message" role="status"></p>
+</form>
+<footer>© <span id="year"></span> SRAR Al-Ulum · Portal yuran sekolah</footer>
+</main>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
