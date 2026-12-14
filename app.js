@@ -31,6 +31,7 @@ const YEARLY_PRICES = {
 
 const state = {
   optBukuTeks: false,
+  optLughatiAmali: false,
   useTandaNama: false,
   tandaNamaQty: 1,
   useLencana: false,
@@ -89,6 +90,7 @@ function getFeeRules() {
   const includeJanuari = !isSetahun;
   const includeNovember = !isSetahun;
 
+  const eligibleLughatiAmali = yearLevel === 1;
   const eligibleNotaUpkk = classVal === "5A" || classVal === "5B";
   const eligibleSrai = classVal === "6A" || classVal === "6B";
 
@@ -137,10 +139,18 @@ function getFeeRules() {
     breakdown.push({ label: "Latih Tubi SRAI (Wajib Kelas 6A/6B)", amount: PRICES.latihTubiSrai });
   }
 
-  breakdown.push({
-    label: `Lughati dan Amali Solat (Tahun ${yearLevel})`,
-    amount: yearPrices.lughatiAmali,
-  });
+  if (eligibleLughatiAmali) {
+    breakdown.push({
+      label: "Lughati dan Amali Solat (Wajib - Tahun 1)",
+      amount: yearPrices.lughatiAmali,
+    });
+  } else if (state.optLughatiAmali) {
+    breakdown.push({
+      label: `Lughati dan Amali Solat (Pilihan - Tahun ${yearLevel})`,
+      amount: yearPrices.lughatiAmali,
+    });
+  }
+
   breakdown.push({ label: "Buku Tulis (Wajib)", amount: PRICES.bukuTulis });
 
   if (state.useTandaNama && state.tandaNamaQty > 0) {
@@ -167,6 +177,7 @@ function getFeeRules() {
     plan,
     includeJanuari,
     includeNovember,
+    eligibleLughatiAmali,
     eligibleNotaUpkk,
     eligibleSrai,
     breakdown,
@@ -188,7 +199,11 @@ function renderItems() {
       : []),
     `<div class="item"><label><input type="checkbox" checked disabled> Peperiksaan & Kokurikulum</label><small>RM${PRICES.peperiksaanKoko.toFixed(2)}</small></div>`,
     `<div class="item"><label><input type="checkbox" checked disabled> Aktiviti (Tahun ${rules.yearLevel})</label><small>RM${rules.yearPrices.aktiviti.toFixed(2)}</small></div>`,
-    `<div class="item"><label><input type="checkbox" checked disabled> Lughati & Amali Solat (Tahun ${rules.yearLevel})</label><small>RM${rules.yearPrices.lughatiAmali.toFixed(2)}</small></div>`,
+    ...(rules.eligibleLughatiAmali
+      ? [
+          `<div class="item"><label><input type="checkbox" checked disabled> Lughati & Amali Solat (Tahun 1)</label><small>RM${rules.yearPrices.lughatiAmali.toFixed(2)}</small></div>`,
+        ]
+      : []),
     `<div class="item"><label><input type="checkbox" checked disabled> Buku Tulis</label><small>RM${PRICES.bukuTulis.toFixed(2)}</small></div>`,
     ...(rules.eligibleNotaUpkk
       ? [`<div class="item"><label><input type="checkbox" checked disabled> Nota UPKK (Kelas 5A/5B)</label><small>RM${PRICES.notaUpkk.toFixed(2)}</small></div>`]
@@ -200,6 +215,11 @@ function renderItems() {
         ]
       : []),
     `<div class="item"><label><input type="checkbox" id="optBukuTeks" ${state.optBukuTeks ? "checked" : ""}> Buku Teks (Pilihan · Tahun ${rules.yearLevel})</label><small>RM${rules.yearPrices.bukuTeks.toFixed(2)}</small></div>`,
+    ...(!rules.eligibleLughatiAmali
+      ? [
+          `<div class="item"><label><input type="checkbox" id="optLughatiAmali" ${state.optLughatiAmali ? "checked" : ""}> Lughati & Amali Solat (Pilihan · Tahun ${rules.yearLevel})</label><small>RM${rules.yearPrices.lughatiAmali.toFixed(2)}</small></div>`,
+        ]
+      : []),
   ].join("");
 
   const tandaNamaTotal = state.useTandaNama ? state.tandaNamaQty * PRICES.tandaNamaSet : 0;
@@ -240,6 +260,11 @@ function renderItems() {
 
   document.getElementById("optBukuTeks")?.addEventListener("change", (e) => {
     state.optBukuTeks = e.target.checked;
+    updateTotal();
+  });
+
+  document.getElementById("optLughatiAmali")?.addEventListener("change", (e) => {
+    state.optLughatiAmali = e.target.checked;
     updateTotal();
   });
 
@@ -422,6 +447,7 @@ function initEvents() {
         mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
+          action: "submit",
           studentName,
           studentCategory: el.studentCategory?.value || "",
           className: rules.classVal,
@@ -429,7 +455,10 @@ function initEvents() {
           payerName,
           paymentDate,
           plan: rules.plan,
-          items: rules.breakdown.map((item) => `${item.label} (RM${item.amount.toFixed(2)})`),
+          items: rules.breakdown.map((item) => ({
+            label: item.label,
+            amount: Number(item.amount.toFixed(2)),
+          })),
           total: Number(rules.total.toFixed(2)),
           receiptName: state.receiptName,
           receiptBase64: state.receiptBase64,
@@ -443,6 +472,7 @@ function initEvents() {
       );
       el.form.reset();
       state.optBukuTeks = false;
+      state.optLughatiAmali = false;
       state.useTandaNama = false;
       state.tandaNamaQty = 1;
       state.useLencana = false;
